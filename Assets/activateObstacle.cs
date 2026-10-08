@@ -1,7 +1,9 @@
 using UnityEngine;
 
+
 public class activateObstacle : MonoBehaviour
 {
+    
 
     [SerializeField]private UnityEngine.AI.NavMeshObstacle obs;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
