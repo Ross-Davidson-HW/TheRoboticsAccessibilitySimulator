@@ -2,8 +2,6 @@ using PDSim.Simulation;
 using UnityEngine;
 using PDSim.PlanningModel;
 
-// Test script to attempt swpaping plans.
-
 public class PlanSwapper : MonoBehaviour
 {
     [SerializeField] private GameObject simManager;
@@ -13,21 +11,16 @@ public class PlanSwapper : MonoBehaviour
 
     void Awake()
     {
-        Debug.Log("Active");
         manager = simManager.GetComponent<PdSimManager>();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Entered");
         if (other.CompareTag("robot") && !entered)
-        {            
-            manager.problemInstance = replacementPlan;
-            manager.enabled = false;
-            manager.enabled = true;
+        {
             entered = true;
-            
-
+            manager.problemInstance = replacementPlan;   // keep the field in sync (UI, etc.)
+            manager.SwapPlan(replacementPlan.plan);      // tells the running loop to switch            
         }
     }
 }
